@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased bg-dark-50 text-dark-800;
+  }
+}
+
+@layer components {
+  .btn-wolves {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-wolves-600 text-white font-semibold rounded-xl hover:bg-wolves-700 transition-all duration-300 shadow-lg hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-gold-500 text-dark-900 font-semibold rounded-xl hover:bg-gold-400 transition-all duration-300 shadow-lg hover:shadow-gold-glow hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-white/50 transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-dark-100;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl shadow-xl border border-dark-100 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-dark-900 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-dark-500 mt-4 leading-relaxed;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-wolves-600 to-wolves-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-dark-900/80 backdrop-blur-lg border border-white/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
