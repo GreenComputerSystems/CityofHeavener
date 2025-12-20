@@ -168,35 +168,35 @@ function CalendarPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <div className="card-elevated overflow-hidden">
-                <div className="bg-gradient-to-r from-wolves-600 to-wolves-700 text-white p-5 flex items-center justify-between">
+                <div className="bg-gradient-to-r from-wolves-600 to-wolves-700 text-white p-4 md:p-5 flex items-center justify-between">
                   <button
                     onClick={prevMonth}
-                    className="p-2.5 hover:bg-white/10 rounded-xl transition-colors"
+                    className="p-1.5 md:p-2.5 hover:bg-white/10 rounded-xl transition-colors"
                     aria-label="Previous month"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold">
+                  <div className="flex items-center gap-2 md:gap-3">
+                    <h2 className="text-lg md:text-xl font-bold">
                       {MONTHS[month]} {year}
                     </h2>
                     <button
                       onClick={goToToday}
-                      className="text-xs px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg transition-colors font-medium"
+                      className="text-xs px-2 md:px-3 py-1 md:py-1.5 bg-white/10 hover:bg-white/20 rounded-lg transition-colors font-medium"
                     >
                       Today
                     </button>
                   </div>
                   <button
                     onClick={nextMonth}
-                    className="p-2.5 hover:bg-white/10 rounded-xl transition-colors"
+                    className="p-1.5 md:p-2.5 hover:bg-white/10 rounded-xl transition-colors"
                     aria-label="Next month"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </div>
 
-                <div className="p-5">
+                <div className="p-3 md:p-5">
                   {error && (
                     <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between">
                       <div className="flex items-center gap-3 text-red-700">
@@ -213,13 +213,13 @@ function CalendarPage() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-7 gap-1 mb-3">
+                  <div className="grid grid-cols-7 gap-1 mb-2 md:mb-3">
                     {DAYS.map((day) => (
                       <div
                         key={day}
-                        className="text-center text-sm font-bold text-dark-400 py-2 uppercase tracking-wider"
+                        className="text-center text-xs md:text-sm font-bold text-dark-400 py-2 uppercase tracking-wider"
                       >
-                        {day}
+                        {day.slice(0, 3)}
                       </div>
                     ))}
                   </div>
@@ -229,7 +229,7 @@ function CalendarPage() {
                       <Loader2 className="w-8 h-8 text-wolves-500 animate-spin" />
                     </div>
                   ) : (
-                    <div className="grid grid-cols-7 gap-1.5">
+                    <div className="grid grid-cols-7 gap-1 md:gap-1.5">
                       {calendarDays.map((day, index) => {
                         const dayEvents = day ? getEventsForDate(day) : [];
                         const todayHighlight = day && isToday(day);
@@ -238,34 +238,46 @@ function CalendarPage() {
                           <div
                             key={index}
                             onClick={() => day && handleDayClick(day)}
-                            className={`min-h-[90px] md:min-h-[110px] p-2 rounded-xl ${
-                              day
-                                ? 'bg-white border-2 border-dark-100 hover:border-wolves-300 hover:shadow-md transition-all cursor-pointer'
-                                : ''
-                            }`}
+                            className={`min-h-[70px] md:min-h-[110px] p-1 md:p-2 rounded-lg md:rounded-xl ${day
+                              ? 'bg-white border-2 border-dark-100 hover:border-wolves-300 hover:shadow-md transition-all cursor-pointer'
+                              : ''
+                              }`}
                           >
                             {day && (
                               <>
                                 <span
-                                  className={`inline-flex items-center justify-center w-8 h-8 text-sm font-bold rounded-lg ${
-                                    todayHighlight
-                                      ? 'bg-wolves-600 text-white'
-                                      : 'text-dark-700'
-                                  }`}
+                                  className={`inline-flex items-center justify-center w-6 h-6 md:w-8 md:h-8 text-xs md:text-sm font-bold rounded-lg ${todayHighlight
+                                    ? 'bg-wolves-600 text-white'
+                                    : 'text-dark-700'
+                                    }`}
                                 >
                                   {day}
                                 </span>
-                                <div className="mt-1.5 space-y-1">
+
+                                {/* Mobile View: Dots */}
+                                <div className="md:hidden flex flex-wrap gap-1 mt-1 justify-center content-start px-0.5">
+                                  {dayEvents.map((event) => {
+                                    const color = getEventColor(event);
+                                    return (
+                                      <div
+                                        key={event.id}
+                                        className={`w-1.5 h-1.5 rounded-full ${color === 'wolves' ? 'bg-wolves-500' : 'bg-gold-500'}`}
+                                      />
+                                    );
+                                  })}
+                                </div>
+
+                                {/* Desktop View: Text Pills */}
+                                <div className="hidden md:block mt-1.5 space-y-1">
                                   {dayEvents.slice(0, 2).map((event) => {
                                     const color = getEventColor(event);
                                     return (
                                       <div
                                         key={event.id}
-                                        className={`text-xs px-2 py-1 rounded-lg truncate font-medium ${
-                                          color === 'wolves'
-                                            ? 'bg-wolves-100 text-wolves-700'
-                                            : 'bg-gold-100 text-gold-700'
-                                        }`}
+                                        className={`text-xs px-2 py-1 rounded-lg truncate font-medium ${color === 'wolves'
+                                          ? 'bg-wolves-100 text-wolves-700'
+                                          : 'bg-gold-100 text-gold-700'
+                                          }`}
                                         title={event.title}
                                       >
                                         {event.title}
@@ -290,7 +302,7 @@ function CalendarPage() {
             </div>
 
             <div className="space-y-6">
-              <div className="card-elevated p-6">
+              <div className="card-elevated p-4 md:p-6">
                 <h3 className="text-lg font-bold text-dark-900 mb-5 flex items-center gap-2">
                   <div className="flex items-center justify-center w-8 h-8 bg-wolves-100 rounded-lg">
                     <CalendarIcon className="w-4 h-4 text-wolves-600" />
@@ -312,9 +324,8 @@ function CalendarPage() {
                       return (
                         <div
                           key={event.id}
-                          className={`border-l-4 pl-4 py-3 hover:bg-dark-50 -mx-2 px-4 rounded-r-lg transition-colors ${
-                            color === 'wolves' ? 'border-wolves-500' : 'border-gold-500'
-                          }`}
+                          className={`border-l-4 pl-4 py-3 hover:bg-dark-50 -mx-2 px-4 rounded-r-lg transition-colors ${color === 'wolves' ? 'border-wolves-500' : 'border-gold-500'
+                            }`}
                         >
                           <h4 className="font-semibold text-dark-900">{event.title}</h4>
                           <div className="mt-2 space-y-1.5 text-sm text-dark-500">
@@ -344,7 +355,7 @@ function CalendarPage() {
                 )}
               </div>
 
-              <div className="card-elevated p-6">
+              <div className="card-elevated p-4 md:p-6">
                 <h3 className="text-lg font-bold text-dark-900 mb-5 flex items-center gap-2">
                   <div className="flex items-center justify-center w-8 h-8 bg-gold-100 rounded-lg">
                     <Sparkles className="w-4 h-4 text-gold-600" />
@@ -376,7 +387,7 @@ function CalendarPage() {
             className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[80vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-gradient-to-r from-wolves-600 to-wolves-700 text-white p-5 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-wolves-600 to-wolves-700 text-white p-4 md:p-5 flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-bold">{formatSelectedDate()}</h2>
                 <p className="text-wolves-200 text-sm mt-1">
@@ -392,7 +403,7 @@ function CalendarPage() {
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto max-h-[60vh]">
+            <div className="p-4 md:p-5 overflow-y-auto max-h-[60vh]">
               {selectedDay.events.length === 0 ? (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 bg-dark-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -408,9 +419,8 @@ function CalendarPage() {
                     return (
                       <div
                         key={event.id}
-                        className={`border-l-4 rounded-xl bg-dark-50 p-4 ${
-                          color === 'wolves' ? 'border-wolves-500' : 'border-gold-500'
-                        }`}
+                        className={`border-l-4 rounded-xl bg-dark-50 p-4 ${color === 'wolves' ? 'border-wolves-500' : 'border-gold-500'
+                          }`}
                       >
                         <h3 className="font-bold text-dark-900 text-lg">{event.title}</h3>
 
